@@ -24,6 +24,6 @@
 - 单次自动化用例从输入到完成的最长耗时为 2.82 秒。尚未对首次玩家开展 10 秒理解度观察，也未在真机、iOS Safari 或低端 Android 上测量帧率、扬声器音质和震动手感。
 - 两个玩法族复用一块主 Canvas，静态台面缓存在离屏 Canvas，玻璃关退出会释放蒙版。场景使用程序化立体投影。未使用 Three.js 或通用物理引擎。
 
-## GitHub 部署状态
+## GitHub Pages 发布记录
 
-仓库工作流文件已随源代码交付。GitHub 连接返回账号 cxcboss，目标 cxcboss/relax-house 查询返回 404。该连接没有新建仓库或启用 Pages 的接口，云端 gh 未登录，建库网页进入登录页。因此尚无 GitHub Pages URL、GitHub 部署提交或 Actions 运行记录。云端备用站点发布状态另见交付消息。
+公开源码位于 [cxcboss/relax-house](https://github.com/cxcboss/relax-house)。云端验收版本为 `adabff5b09bcd8601bbdba397fcab4354114ae5b`。发布工作流在 GitHub 的 Ubuntu 运行器中重新构建并执行浏览器测试，随后向 Pages 部署。每次提交的运行状态、日志和部署结果可在 [Publish toy house](https://github.com/cxcboss/relax-house/actions/workflows/pages.yml) 核对。

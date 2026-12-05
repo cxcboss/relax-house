@@ -1,5 +1,7 @@
 # 解压小屋
 
+[打开 GitHub Pages 试玩](https://cxcboss.github.io/relax-house/) · [查看构建、浏览器测试和发布记录](https://github.com/cxcboss/relax-house/actions/workflows/pages.yml)
+
 一个可以随手打开的中文桌面玩具盒。首次进入就能点亮多米诺。手机底部的「选玩具」可直接进入任何一款，再选三个关卡之一。每关首通会送出一件小摆件。打开「我的小屋」，先点收藏品，再点架位即可布置，可随时换回。前九件会自动上架。
 
 ## 运行
