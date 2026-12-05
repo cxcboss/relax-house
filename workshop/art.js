@@ -144,7 +144,7 @@ export function label(c, s) {
   line(c, 298, 47, 342, 47, "#bda47972", 1);
 }
 export function cog(c, x, y, r, angle = 0, pal = brass) {
-  const teeth = Math.round(r / 2.6);
+  const teeth = Math.round(r);
   c.save();
   c.translate(x, y);
   c.rotate(angle);
@@ -152,7 +152,7 @@ export function cog(c, x, y, r, angle = 0, pal = brass) {
     c.beginPath();
     for (let i = 0; i < teeth * 4; i++) {
       const a = (i / (teeth * 4)) * TAU,
-        rad = (i % 4 === 1 || i % 4 === 2 ? r : r - 3) * k;
+        rad = (i % 4 === 1 || i % 4 === 2 ? r + 1.4 : r - 1.6) * k;
       c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
     }
     c.closePath();
