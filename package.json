@@ -1,10 +1,1 @@
-{
-  "name": "relax-house",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "build": "node build.mjs",
-    "test": "python3 tests/browser.py"
-  }
-}
+{"name":"relax-house","version":"2.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"python3 tests/workshop.py"}}

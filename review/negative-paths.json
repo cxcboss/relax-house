@@ -1,0 +1,34 @@
+[
+  {
+    "check": "wrong-domino-orientation",
+    "recovered": true
+  },
+  {
+    "check": "short-vs-bonus-route",
+    "outcomes": [
+      "主铃",
+      "双铃"
+    ],
+    "repeat": "再次修好"
+  },
+  {
+    "check": "reselect-preserves-clean",
+    "state": "透出一小片夜景。已擦亮 1 / 3 处。"
+  },
+  {
+    "check": "film-teleport-cancel-regrip",
+    "recovered": true
+  },
+  {
+    "check": "marble-no-drag-teleport",
+    "recovered": true
+  },
+  {
+    "check": "gear-cancel-waggle-overlap",
+    "recovered": true
+  },
+  {
+    "check": "console",
+    "errors": []
+  }
+]

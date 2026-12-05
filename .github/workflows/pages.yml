@@ -1,14 +1,12 @@
-name: Publish toy house
+name: Test and publish workshop
 on:
   push:
-    branches: [main]
+    branches: [main, workshop-v2]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: workshop-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -23,26 +21,54 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install playwright
-      - name: Run 36-level browser acceptance
-        run: python tests/browser.py
+      - name: Play fifteen repairs and inspect six viewports
+        run: python tests/workshop.py
         env:
           CHROMIUM: /usr/bin/google-chrome
+      - name: Reject shortcuts and recover from cancelled drags
+        run: python tests/alternate.py
+        env:
+          CHROMIUM: /usr/bin/google-chrome
+          EVIDENCE: review-v2/alternate
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-evidence
-          path: evidence/
-      - uses: actions/configure-pages@v5
+          name: workshop-playthrough
+          path: review-v2/
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: dist
-  deploy:
-    needs: build
+  webkit:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps webkit
+      - run: npm run build
+      - name: Check repairs and layouts on WebKit
+        run: python tests/workshop.py
+        env:
+          ENGINES: webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: workshop-webkit
+          path: review-v2/
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: [build, webkit]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.release.outputs.page_url }}
     steps:
-      - name: Deploy
+      - name: Publish validated build
         id: release
         uses: actions/deploy-pages@v4

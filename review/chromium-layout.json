@@ -1,0 +1,102 @@
+[
+  {
+    "check": "viewport",
+    "engine": "chromium",
+    "size": [
+      320,
+      568
+    ],
+    "stage": {
+      "x": 29.359375,
+      "y": 147.390625,
+      "width": 261.265625,
+      "height": 261.265625
+    },
+    "footer_bottom": 554,
+    "result": "黄铜门铃  铃舌轻轻碰响了铜钟  ★　匠心挑战完成  再玩一次下一件"
+  },
+  {
+    "check": "viewport",
+    "engine": "chromium",
+    "size": [
+      360,
+      800
+    ],
+    "stage": {
+      "x": 11.515625,
+      "y": 249.515625,
+      "width": 336.96875,
+      "height": 336.96875
+    },
+    "footer_bottom": 736,
+    "result": "黄铜门铃  铃舌轻轻碰响了铜钟  ★　匠心挑战完成  再玩一次下一件"
+  },
+  {
+    "check": "viewport",
+    "engine": "chromium",
+    "size": [
+      390,
+      844
+    ],
+    "stage": {
+      "x": 12.46875,
+      "y": 258.578125,
+      "width": 365.0625,
+      "height": 365.0625
+    },
+    "footer_bottom": 774,
+    "result": "黄铜门铃  铃舌轻轻碰响了铜钟  ★　匠心挑战完成  再玩一次下一件"
+  },
+  {
+    "check": "viewport",
+    "engine": "chromium",
+    "size": [
+      430,
+      932
+    ],
+    "stage": {
+      "x": 13.75,
+      "y": 285.625,
+      "width": 402.5,
+      "height": 402.5
+    },
+    "footer_bottom": 838,
+    "result": "黄铜门铃  铃舌轻轻碰响了铜钟  ★　匠心挑战完成  再玩一次下一件"
+  },
+  {
+    "check": "viewport",
+    "engine": "chromium",
+    "size": [
+      844,
+      390
+    ],
+    "stage": {
+      "x": 33.15625,
+      "y": 5,
+      "width": 362.6875,
+      "height": 362.6875
+    },
+    "footer_bottom": 366,
+    "result": "黄铜门铃  铃舌轻轻碰响了铜钟  ★　匠心挑战完成  再玩一次下一件"
+  },
+  {
+    "check": "viewport",
+    "engine": "chromium",
+    "size": [
+      1440,
+      900
+    ],
+    "stage": {
+      "x": 282,
+      "y": 216.578125,
+      "width": 510.828125,
+      "height": 510.828125
+    },
+    "footer_bottom": 661,
+    "result": "黄铜门铃  铃舌轻轻碰响了铜钟  ★　匠心挑战完成  再玩一次下一件"
+  },
+  {
+    "check": "page-errors",
+    "errors": []
+  }
+]
