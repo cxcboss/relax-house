@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#e5ede5" />
+    <link rel="icon" href="data:," />
+    <title>解压小屋 · 指尖玩具工坊</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="emblem">⌂</span>
+        <div><b>解压小屋</b><small>LITTLE TOY HOUSE</small></div>
+      </div>
+      <div class="tools">
+        <button id="audio" aria-label="声音" title="声音">♪</button
+        ><button id="haptic" aria-label="触感" title="触感">≈</button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="shelfhead">
+          <h2>玩具目录</h2>
+          <span>12 款</span>
+        </div>
+        <div id="catalog"></div>
+      </aside>
+      <section class="desk">
+        <div class="sectionline">
+          <span class="thread"></span><span>指尖工坊</span
+          ><span class="thread"></span>
+        </div>
+        <div class="gamehead">
+          <div>
+            <small id="levelcaption"></small>
+            <h1 id="title"></h1>
+          </div>
+          <button class="quiet" id="reset" aria-label="重新开始">↻</button>
+        </div>
+        <div class="toy">
+          <canvas
+            id="stage"
+            width="420"
+            height="330"
+            aria-label="游戏操作区域"
+          ></canvas>
+          <div id="result" hidden>
+            <small>小摆件已收藏</small><strong id="prizename"></strong>
+            <div>
+              <button id="replay">再玩一次</button
+              ><button class="dark" id="next">下一关</button>
+            </div>
+          </div>
+        </div>
+        <div class="gesture">
+          <i></i><span id="instruction"></span><b id="progress"></b>
+        </div>
+        <div class="rail"><div id="fill"></div></div>
+        <div class="levelbar">
+          <h2>选择关卡</h2>
+          <div id="levels"></div>
+        </div>
+      </section>
+    </main>
+    <nav>
+      <button id="toys" class="active">▦　玩具工坊</button
+      ><button id="home">⌂　我的小屋 <b id="count">0</b></button
+      ><button id="pick">☷　选玩具</button>
+    </nav>
+    <dialog id="drawer">
+      <div class="sheethead">
+        <h2>玩具目录</h2>
+        <button data-close aria-label="关闭">×</button>
+      </div>
+      <div id="mobilecatalog"></div>
+    </dialog>
+    <dialog id="room">
+      <div class="sheethead">
+        <div>
+          <small>MY LITTLE HOUSE</small>
+          <h2>我的小屋</h2>
+        </div>
+        <button data-close aria-label="关闭">×</button>
+      </div>
+      <div class="roomstage">
+        <canvas
+          id="roomview"
+          width="420"
+          height="254"
+          aria-label="小屋陈列架"
+        ></canvas>
+        <div id="shelfslots"></div>
+      </div>
+      <p id="roomtip"></p>
+      <div id="inventory"></div>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

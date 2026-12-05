@@ -1,0 +1,22 @@
+{
+  "additional_game_and_variant_switches": 72,
+  "warm_heap_bytes": 2572952,
+  "end_heap_bytes": 2690164,
+  "dom_before": {
+    "documents": 1,
+    "nodes": 385,
+    "jsEventListeners": 110
+  },
+  "dom_after": {
+    "documents": 1,
+    "nodes": 385,
+    "jsEventListeners": 110
+  },
+  "raf_median_ms": 16.699999999999818,
+  "raf_p95_ms": 16.700000000000728,
+  "raf_samples": 90,
+  "narrow_widths_checked": [
+    320,
+    430
+  ]
+}
