@@ -87,8 +87,8 @@ def viewport(browser,width,height,engine):
     check(r['width']>=210 and h['x']>=0 and h['y']+h['height']<=height+1,'inaccessible workshop')
     q.tap(140,219);q.shot('interaction');q.action('试推首牌');s=q.award('sample')
     q.close();record('viewport',engine=engine,size=[width,height],stage=r,footer_bottom=round(h['y']+h['height']),result=s)
-def levels(browser):
-    q=Bench(browser,390,844,True,'chromium')
+def levels(browser,engine):
+    q=Bench(browser,390,844,True,engine)
     q.motion([(140,219),(148,222)],cancel=True);q.p.locator('#retry').click()
     for g,play in enumerate([domino,clean,film,marble,gear]):
         for v in range(3):
@@ -101,7 +101,7 @@ if __name__=='__main__':
         for engine in os.getenv('ENGINES','chromium').split(','):
             kwargs={'executable_path':os.getenv('CHROMIUM','/usr/bin/google-chrome'),'args':['--no-sandbox']} if engine=='chromium' else {}
             browser=getattr(pw,engine).launch(**kwargs)
-            if os.getenv('ONLY')!='viewport' and engine=='chromium':levels(browser)
+            if os.getenv('ONLY')!='viewport':levels(browser,engine)
             if os.getenv('ONLY')!='levels':
                 for w,h in [(320,568),(360,800),(390,844),(430,932),(844,390),(1440,900)]:viewport(browser,w,h,engine)
             browser.close()

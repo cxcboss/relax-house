@@ -364,7 +364,8 @@ export function film(v, api) {
     }
     part = clamp(Math.max(part, projected), 0, 1);
     if (step > 1) api.note("paper", index + seg);
-    if (part >= 0.985) {
+    // Allow pointer-coordinate rounding at a reached corner, after speed and cross-track checks.
+    if (part >= 0.985 || Math.hypot(p.x - b[0], p.y - b[1]) <= 4) {
       if (seg + 2 < path().length) {
         seg++;
         part = 0;
