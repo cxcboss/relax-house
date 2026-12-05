@@ -21,7 +21,9 @@ class Bench:
         self.ctx=browser.new_context(viewport={'width':width,'height':height},has_touch=touch,is_mobile=touch,device_scale_factor=1)
         self.p=p=self.ctx.new_page();p.set_default_timeout(5500);p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
         p.goto(BASE);p.get_by_role('button',name='试推首牌').wait_for();self.cdp=self.ctx.new_cdp_session(p) if touch and engine=='chromium' else None
-    def shot(self,n):self.p.screenshot(path=OUT/f'{self.engine}-{self.w}x{self.h}-{n}.png')
+    def shot(self,n):
+        self.p.locator('#stage[data-material=ready]').wait_for()
+        self.p.screenshot(path=OUT/f'{self.engine}-{self.w}x{self.h}-{n}.png')
     def hint(self):return self.p.locator('#hint').inner_text()
     def click(self,name):self.p.get_by_role('button',name=name,exact=True).click()
     def select(self,g,v):
@@ -86,6 +88,8 @@ def viewport(browser,width,height,engine):
     h=q.p.locator('#retry').bounding_box();r=q.p.locator('#stage').bounding_box()
     check(r['width']>=210 and h['x']>=0 and h['y']+h['height']<=height+1,'inaccessible workshop')
     q.tap(140,219);q.shot('interaction');q.action('试推首牌');s=q.award('sample')
+    btn=q.p.get_by_role('button',name='下一件',exact=True).bounding_box();dlg=q.p.locator('#panel').bounding_box()
+    check(btn['y']+btn['height']<=min(height,dlg['y']+dlg['height'])+1,'next button outside result sheet')
     q.close();record('viewport',engine=engine,size=[width,height],stage=r,footer_bottom=round(h['y']+h['height']),result=s)
 def levels(browser,engine):
     q=Bench(browser,390,844,True,engine)

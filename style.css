@@ -414,3 +414,38 @@ header #sound[aria-pressed="true"] {
   outline: 1px solid #f3d39b;
   outline-offset: -2px;
 }
+
+@media (max-height: 510px) and (orientation: landscape) {
+  dialog:has(.award) {
+    width: min(90vw, 620px);
+    padding: 10px 18px;
+    max-height: 94svh;
+  }
+  .award {
+    display: grid;
+    grid-template-columns: minmax(135px, 0.95fr) 1fr 1fr;
+    gap: 6px 10px;
+    align-items: center;
+    padding: 5px 0;
+  }
+  .award canvas {
+    grid-column: 1;
+    grid-row: 1/5;
+    padding: 7px 10px;
+  }
+  .award h3,
+  .award p {
+    grid-column: 2/4;
+    margin: 0;
+    font-size: 15px;
+  }
+  .award h3 {
+    font-size: 20px;
+  }
+  .award button {
+    margin: 0;
+  }
+  .award button:first-of-type {
+    grid-column: 2;
+  }
+}

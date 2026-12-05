@@ -1,4 +1,4 @@
-import { inlay } from "./material.js";
+import { inlay, materialState } from "./material.js";
 import {
   background,
   cog,
@@ -152,6 +152,7 @@ function loadGame(i, j) {
   $("goal").textContent = e[1];
   back = background(i);
   game = e[4](j, { actions, hint, win, note });
+  paint(performance.now());
   wake();
 }
 function paint(t) {
@@ -159,6 +160,13 @@ function paint(t) {
   c.clearRect(0, 0, 400, 400);
   c.drawImage(back, 0, 0, 400, 400);
   game?.draw(c, t);
+  const state = materialState(
+    ["garden", "town", "dial", "jade", "movement"][id],
+  );
+  if (cv.dataset.material !== state) {
+    cv.dataset.material = state;
+    cv.setAttribute("aria-busy", state === "loading");
+  }
 }
 function tick(t) {
   frame = 0;
